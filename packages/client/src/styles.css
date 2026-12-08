@@ -1,0 +1,1655 @@
+:root {
+  --bg: #101216;
+  --surface: #181b21;
+  --surface-2: #20242c;
+  --border: #2c313b;
+  --text: #e8eaee;
+  --muted: #9aa1ad;
+  --accent: #4cc9f0;
+  --accent-2: #f72585;
+  --good: #30a46c;
+  --warn: #ffb224;
+  --danger: #e5484d;
+  --team-red: #e5484d;
+  --team-blue: #0090ff;
+  --team-green: #30a46c;
+  --team-gold: #f5b83d;
+  --radius: 12px;
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+button {
+  font: inherit;
+  /* No double-tap zoom when tapping the same control quickly (dials, keys, arrows). */
+  touch-action: manipulation;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #06121a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+button.danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+input {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  min-width: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* Team colors */
+.team-red {
+  --team: var(--team-red);
+}
+.team-blue {
+  --team: var(--team-blue);
+}
+.team-green {
+  --team: var(--team-green);
+}
+.team-gold {
+  --team: var(--team-gold);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--team);
+}
+
+/* Layout */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  font-size: 1.25rem;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background-clip: text;
+  color: transparent;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.voice-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+  min-width: 0;
+}
+
+.voice-status .small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mic {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.mic-on {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.mic-muted,
+.mic-blocked {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.topbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.conn {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.account {
+  position: relative;
+}
+
+.account-button {
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  min-width: 140px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+.account-menu button {
+  text-align: left;
+}
+
+.google-signin {
+  min-height: 28px;
+  color-scheme: light;
+}
+
+.results-save {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--muted);
+}
+
+.results-save.saved {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.stats-card {
+  display: grid;
+  gap: 14px;
+  width: min(480px, 92vw);
+  max-height: 85dvh;
+  overflow: auto;
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-tiles div {
+  display: grid;
+  justify-items: center;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.stat-tiles strong {
+  font-size: 1.6rem;
+}
+
+.stat-tiles span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.delete-account {
+  justify-self: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.delete-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.home-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.home-footer a {
+  color: var(--muted);
+}
+
+.bests {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.bests th,
+.bests td {
+  padding: 5px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.bests th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.conn::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--warn);
+}
+
+.conn-open::before {
+  background: var(--good);
+}
+
+.conn-closed::before {
+  background: var(--accent-2);
+}
+
+.main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* Home */
+.home {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero {
+  max-width: 560px;
+}
+
+.hero h2 {
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+.home-card {
+  display: grid;
+  gap: 12px;
+  width: min(380px, 100%);
+  text-align: left;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+
+.rejoin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.join-row .code-input {
+  flex: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Lobby */
+.lobby {
+  display: grid;
+  gap: 20px;
+}
+
+.room-code {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.room-code strong {
+  font-size: 2.25rem;
+  letter-spacing: 0.2em;
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.team {
+  border-top: 4px solid var(--team);
+}
+
+.team h3 {
+  color: var(--team);
+  margin-bottom: 12px;
+}
+
+.seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.seat-empty {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.seat-empty:not(:disabled):hover {
+  border-color: var(--team);
+  color: var(--text);
+}
+
+.seat-taken {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.seat-taken.away {
+  opacity: 0.55;
+}
+
+.settings {
+  display: grid;
+  gap: 12px;
+}
+
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stepper-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stepper-controls button {
+  width: 36px;
+  padding: 4px 0;
+}
+
+.stepper-controls strong {
+  min-width: 1.5em;
+  text-align: center;
+}
+
+.picker {
+  display: grid;
+  gap: 12px;
+}
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.picker-head .link {
+  margin-left: auto;
+}
+
+.picker p {
+  margin: 0;
+}
+
+.lineup {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.lineup li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.lineup-number {
+  width: 1.5em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lineup-name {
+  flex: 1;
+  display: grid;
+}
+
+.lineup .link {
+  color: var(--muted);
+  padding: 4px 6px;
+}
+
+.picker small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.picker .misfit small {
+  color: var(--warn);
+}
+
+.catalog summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.catalog[open] summary {
+  margin-bottom: 8px;
+}
+
+.catalog-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.catalog-list button,
+.catalog-list div {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+
+.catalog-list div {
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.catalog-list .misfit button:not(:disabled) {
+  color: var(--muted);
+}
+
+.lobby-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lobby-actions .leave {
+  margin-left: auto;
+}
+
+.blockers {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* Match */
+.match {
+  display: grid;
+  /* minmax(0, …) so a wide puzzle shrinks to the screen instead of widening the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hud h2 {
+  margin: 2px 0 6px;
+}
+
+.hud-right {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 8px;
+}
+
+.comms {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.timer-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* A puzzle took time off your team's clock: flash the timer and show the total lost. */
+.timer.penalized {
+  animation: timer-penalty 0.9s ease-out;
+}
+
+.timer-penalty {
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 0.9rem;
+  animation: timer-penalty-tag 0.9s ease-out;
+}
+
+@keyframes timer-penalty {
+  0%,
+  40% {
+    color: var(--danger);
+    transform: scale(1.12);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes timer-penalty-tag {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer.penalized,
+  .timer-penalty {
+    animation: none;
+  }
+}
+
+.score-chips {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--team);
+  font-size: 0.9rem;
+}
+
+.chip.mine {
+  background: color-mix(in srgb, var(--team) 25%, transparent);
+}
+
+.match-body {
+  min-height: 320px;
+}
+
+.intro,
+.scoreboard,
+.results {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.intro h2,
+.scoreboard h2,
+.results h2 {
+  font-size: 1.75rem;
+}
+
+.intro-rules {
+  margin: 0 auto;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 6px;
+  max-width: 460px;
+  text-align: left;
+}
+
+/* Your role: on the intro, and kept at the top of the screen while playing. */
+.role-card {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.role-card p {
+  margin: 4px 0 0;
+}
+
+.role-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.role-title {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.role-strip {
+  width: min(560px, 100%);
+  margin: 0 auto 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  font-size: 0.9rem;
+}
+
+.role-name strong {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.intro-ready {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.intro-ready button {
+  min-width: 220px;
+  font-size: 1.1rem;
+}
+
+/* The rules, kept above the puzzle while playing. */
+.rules-strip {
+  width: min(560px, 100%);
+  margin: 0 auto 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+
+.rules-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.rules-strip ol {
+  margin: 4px 0 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 2px;
+}
+
+.intro-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.countdown {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  font-size: 8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.puzzle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.reveal {
+  margin-top: 16px;
+}
+
+.solved-banner {
+  position: absolute;
+  inset: auto 16px 16px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--good) 30%, var(--surface));
+  border: 1px solid var(--good);
+  text-align: center;
+}
+
+.solved-banner.time-up {
+  background: color-mix(in srgb, var(--danger) 25%, var(--surface));
+  border-color: var(--danger);
+}
+
+.signal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.signal-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.signal-buttons button {
+  min-width: 44px;
+  font-size: 1.1rem;
+  padding: 6px 10px;
+}
+
+.signal-feed {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.signal-feed li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  animation: signal-in 0.25s ease;
+}
+
+.signal-glyph {
+  font-size: 1.2rem;
+}
+
+@keyframes signal-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.clip-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.talk {
+  padding: 10px 18px;
+  border-radius: 999px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+/* Keyboard shortcuts mean nothing on a touch screen. */
+@media (pointer: coarse) {
+  .key-hint {
+    display: none;
+  }
+}
+
+.talking {
+  background: var(--danger);
+  color: #fff;
+}
+
+.talk {
+  position: relative;
+}
+
+/* The clip length cap, running down while recording. */
+.record-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  pointer-events: none;
+  --record-left: 100%;
+  background: conic-gradient(#fff var(--record-left), transparent 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: 3px;
+  animation: record-ring var(--record-seconds, 5s) linear forwards;
+}
+
+@property --record-left {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes record-ring {
+  to {
+    --record-left: 0%;
+  }
+}
+
+.sends {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sends strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.clip-hearing {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--good) 25%, transparent);
+  color: #9be3bd;
+  font-weight: 600;
+  animation: signal-in 0.2s ease-out;
+}
+
+.budgets {
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.budgets li {
+  display: grid;
+  grid-template-columns: 60px 120px 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.budgets li > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.budget-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.comms-banner {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-align: center;
+}
+
+.comms-banner.loudness {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.loudness-meter {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.loudness-meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--good), var(--warn), var(--danger));
+  transition: width 0.1s linear;
+}
+
+.comms-banner.live {
+  background: color-mix(in srgb, var(--good) 25%, var(--surface));
+  border: 1px solid var(--good);
+}
+
+.comms-banner.listening {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.scoreboard tr.winner td {
+  font-weight: 700;
+}
+
+.standings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.standings li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.standings strong {
+  margin-left: auto;
+  font-size: 1.25rem;
+}
+
+.rank {
+  width: 1.5em;
+  color: var(--muted);
+}
+
+.recap {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.recap li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+}
+
+.recap-name {
+  flex: 1;
+  display: grid;
+  text-align: left;
+}
+
+.recap small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 60%);
+  padding: 16px;
+}
+
+.hud-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Above the sticky comms bars. */
+.help-overlay {
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.overlay-card {
+  display: grid;
+  gap: 12px;
+  max-width: 380px;
+  text-align: center;
+}
+
+.notice {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  /* A toast shouldn't swallow taps meant for the controls under it. */
+  pointer-events: none;
+  z-index: 30;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  max-width: calc(100% - 32px);
+}
+
+.error-box {
+  color: var(--accent-2);
+}
+
+.error-box pre {
+  white-space: pre-wrap;
+}
+
+.sound-prompt {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  background: color-mix(in srgb, var(--warn) 18%, var(--surface));
+  border-color: var(--warn);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* /dev/vad */
+.vad-lab {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.vad-meter {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.vad-meter span {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+}
+
+.vad-meter span.loud {
+  background: var(--good);
+}
+
+.vad-meter i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--warn);
+}
+
+.vad-slider {
+  display: grid;
+  gap: 4px;
+}
+
+.vad-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.vad-list li span {
+  margin-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phones */
+@media (width < 600px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 16px;
+  }
+
+  .topbar h1 {
+    font-size: 1.1rem;
+  }
+
+  .topbar-end {
+    gap: 10px;
+  }
+
+  /* Who you can hear gets its own row rather than being squeezed out. */
+  .voice-status {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  /* Just the colored dot; the word is still there for screen readers. */
+  .conn {
+    font-size: 0;
+  }
+
+  .conn::before {
+    margin-right: 0;
+  }
+
+  .voice-status .small {
+    white-space: normal;
+  }
+
+  .mic {
+    min-height: 36px;
+  }
+
+  button.link {
+    min-height: 36px;
+  }
+
+  .stepper-controls button {
+    width: 44px;
+    min-height: 40px;
+  }
+
+  /* Keep the comms controls (push-to-talk, signals, whose turn to talk) on screen while
+     scrolling through a tall puzzle. */
+  .clip-bar,
+  .signal-bar,
+  .comms-banner {
+    position: sticky;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    z-index: 10;
+    box-shadow: 0 -6px 18px rgb(0 0 0 / 45%);
+  }
+
+  .main {
+    padding: 16px 12px 64px;
+  }
+
+  .match {
+    gap: 14px;
+  }
+
+  .puzzle {
+    padding: 14px 10px;
+  }
+
+  .timer {
+    font-size: 1.6rem;
+  }
+
+  .hud {
+    gap: 8px;
+  }
+
+  .hud-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+}
+
+/* /dev/lab */
+.lab {
+  display: grid;
+  gap: 16px;
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.lab-section {
+  display: grid;
+  gap: 12px;
+}
+
+.lab-section h2 {
+  margin: 0;
+}
+
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.lab-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (width < 600px) {
+  .lab-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.lab-photos figure {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.lab-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Account, age check and upgrade sheets: above the sticky bars and the account menu. */
+.sheet-overlay {
+  z-index: 60;
+  overflow-y: auto;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.check input {
+  margin-top: 3px;
+  flex: none;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pro-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
+  color: var(--bg);
+  background: var(--warn);
+}
+
+.dev-signin {
+  display: flex;
+  gap: 6px;
+}
+
+.dev-signin input {
+  width: 120px;
+  padding: 4px 8px;
+}
+
+.dev-signin button {
+  padding: 4px 10px;
+}
+
+.host-signin {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+
+.upgrade {
+  width: min(420px, 92vw);
+}
+
+/* The packs on the upgrade sheet: pick one, then buy it. */
+.packs {
+  display: grid;
+  gap: 8px;
+}
+
+.pack {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.pack.chosen {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+}
+
+.pack:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.pack-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pack-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.pack.owned .pack-price {
+  color: var(--good);
+  font-size: 1rem;
+}
+
+.pack-blurb {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.upgrade-points {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+
+.account-card {
+  text-align: left;
+}
+
+.account-card h3 {
+  margin: 0;
+}
+
+.rename {
+  display: grid;
+  gap: 8px;
+}
+
+.plan {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.plan p {
+  margin: 0;
+}
+
+.picker-pro {
+  margin: 0;
+}
+
+.catalog-list .locked button {
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.catalog-list .locked small {
+  color: var(--warn);
+}
+
+.account-card h4 {
+  margin: 0 0 6px;
+}
+
+.account-card .row-actions {
+  justify-content: flex-start;
+}
+
+.rename .row-actions {
+  flex-wrap: nowrap;
+}
+
+.rename input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* /dev/shot */
+.shot {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.shot .small button {
+  margin: 0 4px 4px 0;
+  padding: 2px 10px;
+}
+
+.shot.bare {
+  min-height: 100vh;
+  padding: 16px;
+  display: grid;
+  align-content: safe center;
+  gap: 12px;
+}
+
+.shot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.shot-head strong {
+  font-size: 1.4rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background-clip: text;
+  color: transparent;
+}
+
+.shot-head span {
+  color: var(--muted);
+}

@@ -1,0 +1,101 @@
+.mix {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+}
+
+.meter span {
+  width: 5px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--muted);
+}
+
+.meter.live span {
+  background: var(--good);
+  animation: bounce 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  from {
+    height: 6px;
+  }
+  to {
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter.live span {
+    animation: none;
+    height: 18px;
+  }
+}
+
+.status {
+  flex: 1;
+  font-weight: 600;
+}
+
+.solos button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.solos {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.solos button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume input {
+  width: 160px;
+  accent-color: var(--accent);
+}
+
+.unlock {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.1rem;
+}
+
+/* Phones: the slider gets its own full-width row, big enough to drag with a thumb. */
+@media (width < 600px) {
+  .volume {
+    width: 100%;
+  }
+
+  .volumeLabel {
+    display: none;
+  }
+
+  .volume input {
+    flex: 1;
+    width: auto;
+    height: 32px;
+  }
+}

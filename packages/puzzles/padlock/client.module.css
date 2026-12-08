@@ -1,0 +1,143 @@
+.root {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: 100%;
+}
+
+.status {
+  margin: 0;
+  text-align: center;
+}
+
+.turnBar {
+  width: min(360px, 100%);
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 10%);
+  overflow: hidden;
+}
+
+.turnFill {
+  height: 100%;
+  background: #f5b041;
+  transition: width 0.25s linear;
+}
+
+.lock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(#3a3f4b, #2a2e37);
+  border: 2px solid #4a5060;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 40%);
+}
+
+.open {
+  border-color: #30a46c;
+  box-shadow:
+    0 0 0 3px rgb(48 164 108 / 40%),
+    inset 0 2px 8px rgb(0 0 0 / 40%);
+}
+
+.dial {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.dial button {
+  width: 48px;
+  min-height: 40px;
+  padding: 4px 0;
+}
+
+.digit {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 72px;
+  border-radius: 10px;
+  background: #15171c;
+  border: 3px solid var(--owner);
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.chosen .digit {
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.moved .digit {
+  animation: spin 0.35s ease;
+}
+
+@keyframes spin {
+  from {
+    transform: translateY(-8px);
+    opacity: 0.4;
+  }
+}
+
+.spacer {
+  height: 40px;
+}
+
+.flash {
+  min-height: 2.2em;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.chime {
+  color: #ffc53d;
+}
+
+.buzz {
+  color: #9aa1ad;
+}
+
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  width: min(420px, 100%);
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 5%);
+}
+
+/* Phones: six dials (three-player teams) have to fit about 330px. */
+@media (width < 600px) {
+  .lock {
+    gap: 8px;
+    padding: 14px 12px;
+  }
+
+  .digit {
+    width: clamp(40px, 11vw, 56px);
+    height: 64px;
+    font-size: 2rem;
+  }
+
+  .dial button {
+    width: clamp(40px, 11vw, 48px);
+  }
+}

@@ -1,0 +1,75 @@
+# Split Signal on one server: the game, and Caddy in front of it for HTTPS (browsers only allow
+# the microphone on secure pages). See docs/DEPLOY.md. Settings come from .env.
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_MAP_STYLE_URL: ${VITE_MAP_STYLE_URL:-}
+        SITE_URL: ${SITE_URL:-}
+        SITE_SUPPORT_EMAIL: ${SITE_SUPPORT_EMAIL:-}
+        SITE_ANALYTICS_HTML: ${SITE_ANALYTICS_HTML:-}
+        SITE_UMAMI_ID: ${SITE_UMAMI_ID:-}
+        SPLIT_SIGNAL_FREE_PUZZLES: ${SPLIT_SIGNAL_FREE_PUZZLES:-}
+        SITE_SPONSOR_URL: ${SITE_SPONSOR_URL:-}
+        SITE_PRICE_STARTER: ${SITE_PRICE_STARTER:-}
+        SITE_PRICE_FOUNDER: ${SITE_PRICE_FOUNDER:-}
+    restart: unless-stopped
+    init: true
+    environment:
+      SPLIT_SIGNAL_GOOGLE_CLIENT_ID: ${SPLIT_SIGNAL_GOOGLE_CLIENT_ID:-}
+      SPLIT_SIGNAL_ICE_SERVERS: ${SPLIT_SIGNAL_ICE_SERVERS:-}
+      SPLIT_SIGNAL_CONTACT: ${SPLIT_SIGNAL_CONTACT:-}
+      SPLIT_SIGNAL_FREE_PUZZLES: ${SPLIT_SIGNAL_FREE_PUZZLES:-}
+      SPLIT_SIGNAL_ADMIN_TOKEN: ${SPLIT_SIGNAL_ADMIN_TOKEN:-}
+      PADDLE_ENV: ${PADDLE_ENV:-sandbox}
+      PADDLE_API_KEY: ${PADDLE_API_KEY:-}
+      PADDLE_WEBHOOK_SECRET: ${PADDLE_WEBHOOK_SECRET:-}
+      PADDLE_CLIENT_TOKEN: ${PADDLE_CLIENT_TOKEN:-}
+      PADDLE_PRICE_STARTER: ${PADDLE_PRICE_STARTER:-}
+      PADDLE_PRICE_FOUNDER: ${PADDLE_PRICE_FOUNDER:-}
+      SPLIT_SIGNAL_DB: /data/split-signal.db
+    volumes:
+      - app-data:/data
+    expose:
+      - '3001'
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+  # Optional TURN relay, for players whose networks block direct voice connections. Start it with
+  # `docker compose --profile turn up -d` and point SPLIT_SIGNAL_ICE_SERVERS at it.
+  turn:
+    image: coturn/coturn:4
+    profiles: ['turn']
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./deploy/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command:
+      - -c
+      - /etc/coturn/turnserver.conf
+      # Compose checks variables even for profiles that aren't running, so these can't be marked
+      # required here; set them in .env before starting TURN.
+      - --external-ip=${TURN_EXTERNAL_IP:-}
+      - --realm=${DOMAIN}
+      - --user=${TURN_USER:-splitsignal}:${TURN_PASSWORD:-}
+
+volumes:
+  app-data:
+  caddy-data:
+  caddy-config:

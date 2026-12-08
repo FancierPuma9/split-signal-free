@@ -1,0 +1,8 @@
+dist/
+coverage/
+pnpm-lock.yaml
+docs/PLAN.md
+docs/PUZZLES_BATCH2.md
+# The license text stays exactly as published.
+LICENSE.md
+public-repo/LICENSE.md

@@ -1,0 +1,27 @@
+{
+  "name": "@split-signal/puzzles",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.ts",
+    "./client": "./client.ts",
+    "./audio": "./lib/audio.ts",
+    "./record-button": "./lib/RecordButton.tsx",
+    "./harness": "./harness/index.ts",
+    "./lab": "./lib/lab.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@split-signal/shared": "workspace:*",
+    "maplibre-gl": "6.18.0",
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "vite": "^8.3.1"
+  }
+}
